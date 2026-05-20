@@ -1,296 +1,11 @@
-<html lang="hi"><head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.13/html-to-image.min.js" integrity="sha512-iZ2ORl595Wx6miw+GuadDet4WQbdSWS3JLMoNfY8cRGoEFy6oT3G9IbcrBeL6AfkgpA51ETt/faX6yLV+/gFJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script>
-      (function() {
-        const originalConsole = window.console;
-        window.console = {
-          log: (...args) => {
-            originalConsole.log(...args);
-            window.parent.postMessage({ type: 'console', message: args.join(' ') }, '*');
-          },
-          error: (...args) => {
-            originalConsole.error(...args);
-            window.parent.postMessage({ type: 'console', message: 'Error: ' + args.join(' ') }, '*');
-          },
-          warn: (...args) => {
-            originalConsole.warn(...args);
-            window.parent.postMessage({ type: 'console', message: 'Warning: ' + args.join(' ') }, '*');
-          }
-        };
-
-        let requestId = 0;
-        let callbacksMap = new Map();
-        let streamControllers = new Map();
-        
-        window.claude = {
-          complete: (prompt) => {
-            return new Promise((resolve, reject) => {
-              const id = requestId++;
-              callbacksMap.set(id, { resolve, reject });
-              window.parent.postMessage({ type: 'claudeComplete', id, prompt }, '*');
-            });
-          }
-        };
-
-        window.storage = {
-          get: (key, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = requestId++;
-              callbacksMap.set(id, { resolve, reject });
-              window.parent.postMessage({ type: 'storageGet', id, key, shared }, '*');
-            });
-          },
-          set: (key, value, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = requestId++;
-              callbacksMap.set(id, { resolve, reject });
-              window.parent.postMessage({ type: 'storageSet', id, key, value, shared }, '*');
-            });
-          },
-          delete: (key, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = requestId++;
-              callbacksMap.set(id, { resolve, reject });
-              window.parent.postMessage({ type: 'storageDelete', id, key, shared }, '*');
-            });
-          },
-          list: (prefix, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = requestId++;
-              callbacksMap.set(id, { resolve, reject });
-              window.parent.postMessage({ type: 'storageList', id, prefix, shared }, '*');
-            });
-          }
-        };
-
-        let pendingBlobs = new Map();
-        URL.createObjectURL = (blob) => {
-          // Store the blob and create an ID and URL for it
-          const blobId = `blob-${Date.now()}-${Math.random()}`;
-          pendingBlobs.set(blobId, blob);
-          return `blob-request://${blobId}`;
-        };
-
-        URL.revokeObjectURL = (url) => {
-          // Remove the blob from our store
-          const blobId = url.replace("blob-request://", "");
-          pendingBlobs.delete(blobId);
-        };
-
-        const getBlobFromURL = (url) => {
-          const blobId = url.replace("blob-request://", "");
-          return pendingBlobs.get(blobId);
-        };
-
-        // Override global fetch with streaming support
-        window.fetch = (url, init = {}) => {
-          return new Promise((resolve, reject) => {
-            const id = requestId++;
-            const channelId = `fetch-${id}-${Date.now()}`;
-            
-            callbacksMap.set(id, { 
-              resolve: (response) => {
-                // Create a ReadableStream for the response body
-                const stream = new ReadableStream({
-                  start(controller) {
-                    streamControllers.set(channelId, controller);
-                  },
-                  cancel() {
-                    streamControllers.delete(channelId);
-                  }
-                });
-                
-                // Create and return the Response with the stream
-                resolve(new Response(stream, {
-                  status: response.status,
-                  statusText: response.statusText,
-                  headers: response.headers
-                }));
-              },
-              reject,
-              channelId
-            });
-            
-            window.parent.postMessage({
-              type: 'proxyFetch',
-              id,
-              url,
-              init,
-              channelId
-            }, '*');
-          });
-        };
-
-        window.addEventListener('message', async (event) => {
-          if (event.data.type === 'takeScreenshot') {
-            const rootElement = document.getElementById('artifacts-component-root-html');
-            if (!rootElement) {
-              window.parent.postMessage({
-                type: 'screenshotError',
-                error: new Error('Root element not found'),
-              }, '*');
-            }
-            const screenshot = await htmlToImage.toPng(rootElement, {
-              imagePlaceholder:
-                "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdjePDgwX8ACOQDoNsk0PMAAAAASUVORK5CYII=",
-            });
-            window.parent.postMessage({
-              type: 'screenshotData',
-              data: screenshot,
-            }, '*');
-          } else if (event.data.type === 'claudeComplete') {
-            const callback = callbacksMap.get(event.data.id);
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.completion);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'proxyFetchResponse') {
-            const callback = callbacksMap.get(event.data.id);
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-              callbacksMap.delete(event.data.id);
-            } else {
-              // Initial response with headers, status, etc.
-              callback.resolve({
-                status: event.data.status,
-                statusText: event.data.statusText,
-                headers: event.data.headers
-              });
-              // Don't delete the callback yet if streaming
-              if (!event.data.body) {
-                callbacksMap.delete(event.data.id);
-              }
-            }
-          } else if (event.data.type === 'proxyFetchStream') {
-            // Handle streaming data chunks
-            const controller = streamControllers.get(event.data.channelId);
-            if (controller) {
-              if (event.data.error) {
-                controller.error(new Error(event.data.error));
-                streamControllers.delete(event.data.channelId);
-              } else if (event.data.done) {
-                controller.close();
-                streamControllers.delete(event.data.channelId);
-                // Clean up the callback
-                const callback = Array.from(callbacksMap.entries()).find(
-                  ([_, value]) => value.channelId === event.data.channelId
-                );
-                if (callback) {
-                  callbacksMap.delete(callback[0]);
-                }
-              } else if (event.data.chunk) {
-                controller.enqueue(new Uint8Array(event.data.chunk));
-              }
-            }
-          } else if (event.data.type === 'storageGet') {
-            const callback = callbacksMap.get(event.data.id);
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'storageSet') {
-            const callback = callbacksMap.get(event.data.id);
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'storageDelete') {
-            const callback = callbacksMap.get(event.data.id);
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'storageList') {
-            const callback = callbacksMap.get(event.data.id);
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          }
-        });
-
-        window.addEventListener('click', (event) => {
-          const isEl = event.target instanceof HTMLElement;
-          if (!isEl) return;
-    
-          // find ancestor links
-          const linkEl = event.target.closest("a");
-          if (!linkEl || !linkEl.href) return;
-    
-          event.preventDefault();
-          event.stopImmediatePropagation();
-    
-          if (linkEl.href.startsWith("blob-request:")) {
-            const blob = getBlobFromURL(linkEl.href);
-            if (!blob) return;
-            void blob.arrayBuffer().then((data) => {
-              window.parent.postMessage({
-                type: "downloadFile",
-                filename: linkEl.download,
-                data,
-                mimeType: blob.type || "application/octet-stream",
-              });
-            });
-          } else if (linkEl.href.startsWith("data:")) {
-            const [header, base64Data] = linkEl.href.split(",");
-            const mimeMatch = header.match(/data:([^;]+)/);
-            const mimeType = mimeMatch ? mimeMatch[1] : "application/octet-stream";
-            const binaryString = atob(base64Data);
-            const data = Uint8Array.from(binaryString, (c) =>
-              c.charCodeAt(0),
-            ).buffer;
-            window.parent.postMessage({
-              type: "downloadFile",
-              filename: linkEl.download,
-              data,
-              mimeType,
-            });
-          } else {
-            let linkUrl;
-            try {
-              linkUrl = new URL(linkEl.href);
-            } catch (error) {
-              return;
-            }
-    
-            if (linkUrl.hostname === window.location.hostname) return;
-      
-            window.parent.postMessage({
-              type: 'openExternal',
-              href: linkEl.href,
-            }, '*');
-          }
-      });
-
-        const originalOpen = window.open;
-        window.open = function (url) {
-          window.parent.postMessage({
-            type: "openExternal",
-            href: url,
-          }, "*");
-        };
-
-        window.addEventListener('error', (event) => {
-          window.parent.postMessage({ type: 'console', message: 'Uncaught Error: ' + event.message }, '*');
-        });
-      })();
-    </script>
-  
+<!DOCTYPE html>
+<html lang="hi">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Gullak — Apna Sapna, Apni Savings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
 <style>
 :root{
@@ -584,16 +299,16 @@ html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:v
 .future-stat .fv.green{color:#5DCAA5;}
 </style>
 </head>
-<body id="artifacts-component-root-html">
+<body>
 <div class="stage">
 <div class="device-wrap">
 
   <!-- NAV DOTS -->
-  <div class="nav-bar-outer" id="navDots"><button class="nav-dot" title="1. Splash">1</button><button class="nav-dot" title="2. Aadhaar">2</button><button class="nav-dot" title="3. OTP">3</button><button class="nav-dot" title="4. Sapna Quiz">4</button><button class="nav-dot" title="5. Gullak Banao">5</button><button class="nav-dot" title="6. Home">6</button><button class="nav-dot" title="7. Naya Ghar">7</button><button class="nav-dot" title="8. Scooty Gullak">8</button><button class="nav-dot" title="9. Suraksha">9</button><button class="nav-dot" title="10. ★ Score">10</button><button class="nav-dot" title="11. FD Flow">11</button><button class="nav-dot" title="12. ★ Sapna Raah">12</button><button class="nav-dot" title="13. Profile">13</button><button class="nav-dot" title="14. Loan Unlock">14</button><button class="nav-dot" title="15. Mera Sapna">15</button><button class="nav-dot on" title="16. Future Meena">16</button></div>
-  <div class="nav-label" id="navLabel">16. Future Meena</div>
+  <div class="nav-bar-outer" id="navDots"></div>
+  <div class="nav-label" id="navLabel"></div>
   <div class="nav-btns">
     <button class="nav-btn" id="prevBtn" onclick="prev()">← Pichla</button>
-    <button class="nav-btn" id="nextBtn" onclick="next()" disabled="">Agla →</button>
+    <button class="nav-btn" id="nextBtn" onclick="next()">Agla →</button>
   </div>
 
   <!-- PHONE -->
@@ -602,13 +317,13 @@ html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:v
       <div class="notch"></div>
 
       <!-- ══ S0: SPLASH ══ -->
-      <div class="screen" id="s0">
+      <div class="screen active" id="s0">
         <div style="flex:1;background:linear-gradient(175deg,#1A160E 0%,#3D2E14 50%,#5A3F14 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:60px;right:40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.2) 0%,transparent 70%);"></div>
           <div style="position:absolute;bottom:80px;left:20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.1) 0%,transparent 70%);"></div>
           <div class="anim-coin" style="font-size:80px;margin-bottom:20px;filter:drop-shadow(0 8px 24px rgba(193,123,42,0.4));">🪙</div>
           <div style="font-size:40px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:6px;">Gullak</div>
-          <div style="font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:44px;text-align:center;line-height:1.6;" class="hi">अपना सपना, अपनी बचत।<br>एक एक करके भरें।</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:44px;text-align:center;line-height:1.6;" class="hi">अपना सपना, अपनी बचत।<br/>एक एक करके भरें।</div>
           <button class="btn-primary" onclick="go(1)" style="max-width:280px;font-size:16px;">Gullak Shuru Karein 🚀</button>
           <div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:20px;cursor:pointer;">Pehle se account hai? Sign in</div>
         </div>
@@ -675,7 +390,7 @@ html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:v
             <div style="width:50%;height:100%;background:var(--amber-mid);border-radius:2px;"></div>
           </div>
           <div class="t-micro" style="color:rgba(255,255,255,0.5);margin-bottom:6px;">Kadam 3 / 4 — Sapna Quiz</div>
-          <div style="font-size:18px;font-weight:800;color:#fff;line-height:1.3;">Aapka sabse bada sapna<br>kya hai? 💭</div>
+          <div style="font-size:18px;font-weight:800;color:#fff;line-height:1.3;">Aapka sabse bada sapna<br/>kya hai? 💭</div>
         </div>
         <div style="flex:1;padding:20px 20px 100px;overflow-y:auto;">
           <div class="t-micro muted" style="margin-bottom:12px;">Sahi jawab chuniye — isi se aapka Gullak tailored banega</div>
@@ -1231,8 +946,8 @@ html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:v
                 <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:4px;">Aaj aapka CIBIL</div>
                 <div class="cibil-gauge">
                   <svg viewBox="0 0 220 110" style="width:100%;height:100%;">
-                    <path d="M 20 100 A 90 90 0 0 1 200 100" fill="none" stroke="#333" stroke-width="14" stroke-linecap="round"></path>
-                    <path d="M 20 100 A 90 90 0 0 1 158 36" fill="none" stroke="#5DCAA5" stroke-width="14" stroke-linecap="round"></path>
+                    <path d="M 20 100 A 90 90 0 0 1 200 100" fill="none" stroke="#333" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M 20 100 A 90 90 0 0 1 158 36" fill="none" stroke="#5DCAA5" stroke-width="14" stroke-linecap="round"/>
                     <text x="110" y="80" text-anchor="middle" font-size="38" font-weight="900" fill="#5DCAA5">742</text>
                     <text x="110" y="100" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.4)">out of 900</text>
                   </svg>
@@ -1244,13 +959,13 @@ html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:v
               <div style="padding:14px 16px;">
                 <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:10px;">Aapka safar</div>
                 <svg viewBox="0 0 300 80" style="width:100%;height:80px;">
-                  <line x1="20" y1="68" x2="280" y2="68" stroke="var(--cream-d)" stroke-width="1" stroke-dasharray="3,3"></line>
-                  <polyline points="20,68 80,62 140,48 200,32 260,14" fill="none" stroke="var(--green-d)" stroke-width="2.5"></polyline>
-                  <circle cx="20" cy="68" r="5" fill="var(--red)"></circle>
-                  <circle cx="80" cy="62" r="4" fill="var(--ink-3)"></circle>
-                  <circle cx="140" cy="48" r="4" fill="var(--amber-d)"></circle>
-                  <circle cx="200" cy="32" r="4" fill="var(--green)"></circle>
-                  <circle cx="260" cy="14" r="6" fill="var(--green-d)"></circle>
+                  <line x1="20" y1="68" x2="280" y2="68" stroke="var(--cream-d)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <polyline points="20,68 80,62 140,48 200,32 260,14" fill="none" stroke="var(--green-d)" stroke-width="2.5"/>
+                  <circle cx="20" cy="68" r="5" fill="var(--red)"/>
+                  <circle cx="80" cy="62" r="4" fill="var(--ink-3)"/>
+                  <circle cx="140" cy="48" r="4" fill="var(--amber-d)"/>
+                  <circle cx="200" cy="32" r="4" fill="var(--green)"/>
+                  <circle cx="260" cy="14" r="6" fill="var(--green-d)"/>
                   <text x="20" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">Pehle</text>
                   <text x="80" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">M3</text>
                   <text x="80" y="54" text-anchor="middle" font-size="9" fill="var(--ink-3)">580</text>
@@ -1378,7 +1093,7 @@ html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:v
       </div>
 
       <!-- ══ S15: FUTURE MEENA ══ -->
-      <div class="screen active" id="s15">
+      <div class="screen" id="s15">
         <div style="background:linear-gradient(175deg,#1A160E,#2d2b6b,#3d3585);padding:44px 22px 20px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.15),transparent 70%);"></div>
           <button class="back-btn" onclick="go(14)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
@@ -1481,6 +1196,5 @@ function selQ(el,grp){
 
 buildNav();
 </script>
-
-
-</body></html>
+</body>
+</html>
