@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Gullak — Apna Sapna, Apni Savings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+:root{
+  --amber:#C17B2A;--amber-d:#8A520D;--amber-l:#FDF3E3;--amber-mid:#E8A84A;
+  --cream:#FAF6EE;--cream-d:#F0E8D8;
+  --ink:#1A160E;--ink-2:#3D3525;--ink-3:#7A6E5A;--ink-4:#B8AA95;
+  --green:#1A7A4A;--green-l:#E8F7EF;--green-d:#0D4A2C;
+  --blue:#1A5FAA;--blue-l:#E8F1FB;
+  --red:#B83232;--red-l:#FBE8E8;
+  --purple:#5B2D9E;--purple-l:#EEE8FB;
+  --white:#FFFFFF;
+  --r1:8px;--r2:14px;--r3:20px;--r4:28px;--r5:36px;
+  --shadow:0 2px 16px rgba(26,22,14,0.10);
+  --shadow-lg:0 8px 32px rgba(26,22,14,0.16);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:#2C2415;font-family:'Nunito',sans-serif;color:var(--ink);}
+.hi{font-family:'Noto Sans Devanagari',sans-serif;}
+
+/* OUTER WRAPPER */
+.stage{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;}
+.device-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.nav-bar-outer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;}
+.nav-dot{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.nav-dot.on{background:var(--amber-mid);border-color:var(--amber-mid);color:#fff;}
+.nav-label{font-size:11px;color:rgba(255,255,255,0.5);text-align:center;font-family:'Nunito',sans-serif;}
+.nav-btns{display:flex;gap:8px;margin-top:4px;}
+.nav-btn{padding:8px 20px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);font-size:12px;font-weight:600;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.nav-btn:hover{background:rgba(255,255,255,0.15);}
+.nav-btn:disabled{opacity:.3;cursor:default;}
+
+/* PHONE */
+.phone{
+  width:375px;height:812px;
+  background:#000;border-radius:52px;padding:10px;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.08),0 32px 80px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.05);
+  position:relative;flex-shrink:0;
+}
+.phone-inner{
+  width:100%;height:100%;background:var(--cream);border-radius:44px;
+  overflow:hidden;position:relative;
+}
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#000;border-radius:0 0 22px 22px;z-index:999;
+}
+.status-bar{
+  height:44px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 22px 8px;position:relative;z-index:10;
+  background:transparent;
+}
+.status-bar.dark{background:transparent;}
+.sb-time{font-size:13px;font-weight:700;}
+.sb-icons{display:flex;align-items:center;gap:5px;}
+.sb-icons i{font-size:13px;}
+
+/* SCREENS */
+.screen{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  background:var(--cream);
+  animation:screenIn .3s ease both;
+}
+.screen.active{display:flex;}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.body-scroll{flex:1;overflow-y:auto;overflow-x:hidden;}
+.body-scroll::-webkit-scrollbar{display:none;}
+
+/* TYPOGRAPHY */
+.t-hero{font-size:28px;font-weight:900;line-height:1.15;}
+.t-title{font-size:20px;font-weight:800;}
+.t-head{font-size:16px;font-weight:700;}
+.t-body{font-size:13px;font-weight:500;line-height:1.6;}
+.t-small{font-size:11px;font-weight:600;letter-spacing:0.3px;}
+.t-micro{font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
+.muted{color:var(--ink-3);}
+.amber{color:var(--amber);}
+.green{color:var(--green);}
+
+/* HERO HEADER */
+.hero-header{
+  background:linear-gradient(175deg,#1A160E 0%,#3D2E14 60%,#5A3F14 100%);
+  padding:44px 22px 28px;position:relative;overflow:hidden;
+}
+.hero-header::before{
+  content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;
+  border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.25) 0%,transparent 70%);
+}
+.hero-header::after{
+  content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;
+  border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.12) 0%,transparent 70%);
+}
+
+/* SCORE PILL */
+.score-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  border-radius:30px;padding:6px 14px;
+}
+.score-pill .sn{font-size:18px;font-weight:900;color:var(--amber-mid);}
+
+/* PROGRESS BAR */
+.pbar{height:8px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden;position:relative;}
+.pbar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--amber-d),var(--amber-mid));position:relative;transition:width .8s cubic-bezier(.34,1.56,.64,1);}
+.pbar-fill::after{content:'';position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:12px;height:12px;background:#fff;border-radius:50%;border:2px solid var(--amber-mid);box-shadow:0 0 0 3px rgba(193,123,42,0.2);}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--r3);box-shadow:var(--shadow);overflow:hidden;}
+.card-pad{padding:18px 20px;}
+.card-dark{background:var(--ink);border-radius:var(--r3);overflow:hidden;}
+
+/* GULLAK JAR VISUAL */
+.jar-wrap{position:relative;width:80px;height:96px;margin:0 auto;}
+.jar-body{
+  width:80px;height:88px;
+  background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);
+  border-radius:8px 8px 20px 20px;overflow:hidden;position:relative;bottom:0;
+}
+.jar-liquid{position:absolute;bottom:0;left:0;right:0;border-radius:0 0 18px 18px;transition:height 1s cubic-bezier(.34,1.2,.64,1);}
+.jar-shine{position:absolute;top:8px;left:10px;width:8px;height:24px;background:rgba(255,255,255,0.25);border-radius:4px;transform:rotate(-15deg);}
+.jar-coin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:22px;height:9px;border-radius:10px;border:2px solid;}
+
+/* MILESTONE ITEM */
+.ms-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.ms-dot-col{display:flex;flex-direction:column;align-items:center;width:28px;}
+.ms-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.ms-dot.done{background:var(--amber);color:#fff;}
+.ms-dot.cur{background:#fff;border:2.5px solid var(--amber);color:var(--amber);}
+.ms-dot.lock{background:var(--cream-d);border:1.5px solid var(--ink-4);color:var(--ink-4);}
+.ms-line{width:2px;flex:1;min-height:16px;border-radius:1px;margin-top:4px;}
+.ms-card{flex:1;border-radius:var(--r2);border:1.5px solid;padding:12px 14px;}
+.ms-card.done{border-color:rgba(193,123,42,0.2);background:#FDFAF4;}
+.ms-card.cur{border-color:var(--amber);background:#FFFDF8;box-shadow:0 0 0 3px rgba(193,123,42,0.08);}
+.ms-card.lock{border-color:var(--cream-d);background:var(--cream);opacity:.65;}
+
+/* REWARD CHIP */
+.reward-chip{
+  display:flex;align-items:center;gap:7px;
+  border-radius:var(--r1);padding:8px 10px;margin-top:8px;
+  font-size:11px;font-weight:600;
+}
+.reward-chip.unlocked{background:var(--green-l);color:var(--green-d);}
+.reward-chip.current{background:var(--amber-l);color:var(--amber-d);}
+.reward-chip.locked{background:var(--cream-d);color:var(--ink-4);filter:blur(2px);}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;}
+.badge-done{background:var(--green-l);color:var(--green-d);}
+.badge-cur{background:var(--amber-l);color:var(--amber-d);}
+.badge-lock{background:var(--cream-d);color:var(--ink-4);}
+.badge-new{background:var(--amber);color:#fff;}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);
+  border-top:1px solid rgba(26,22,14,0.08);
+  display:flex;padding:8px 0 24px;z-index:50;
+}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:none;background:none;padding:6px 0;}
+.bn-item i{font-size:22px;color:var(--ink-4);}
+.bn-item.on i{color:var(--amber);}
+.bn-label{font-size:9px;font-weight:700;color:var(--ink-4);letter-spacing:0.3px;}
+.bn-item.on .bn-label{color:var(--amber);}
+
+/* ANIMATIONS */
+@keyframes coinBounce{0%,100%{transform:translateY(0);}40%{transform:translateY(-10px);}60%{transform:translateY(-5px);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0);opacity:1;}100%{transform:translateY(450px) rotate(540deg);opacity:0;}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(193,123,42,0.4);}70%{box-shadow:0 0 0 12px rgba(193,123,42,0);}100%{box-shadow:0 0 0 0 rgba(193,123,42,0);}}
+@keyframes scoreUp{0%{transform:scale(1);}50%{transform:scale(1.3);color:#fff;}100%{transform:scale(1);}}
+@keyframes didiPulse{0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(91,45,158,0.5);}50%{transform:scale(1.06);box-shadow:0 8px 28px rgba(91,45,158,0.7);}}
+
+.anim-pop{animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both;}
+.anim-coin{animation:coinBounce 1.5s ease infinite;}
+.anim-pulse{animation:pulse-ring 2s ease infinite;}
+
+/* BACK BTN */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.12);border:none;border-radius:20px;
+  padding:5px 12px;color:rgba(255,255,255,0.75);font-size:12px;font-weight:600;
+  cursor:pointer;font-family:'Nunito',sans-serif;margin-bottom:12px;
+}
+.back-btn-light{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--cream-d);border:none;border-radius:20px;
+  padding:6px 12px;color:var(--ink-2);font-size:12px;font-weight:600;
+  cursor:pointer;font-family:'Nunito',sans-serif;margin-bottom:12px;
+}
+
+/* PRIMARY BTN */
+.btn-primary{
+  width:100%;padding:16px;border-radius:var(--r2);
+  background:linear-gradient(135deg,var(--amber-d),var(--amber));
+  color:#fff;border:none;font-size:15px;font-weight:800;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  box-shadow:0 4px 16px rgba(193,123,42,0.35);
+  transition:transform .15s,box-shadow .15s;
+}
+.btn-primary:active{transform:scale(.97);box-shadow:0 2px 8px rgba(193,123,42,0.25);}
+.btn-secondary{
+  width:100%;padding:14px;border-radius:var(--r2);
+  background:transparent;color:var(--amber-d);
+  border:1.5px solid var(--amber);font-size:14px;font-weight:700;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat-box{background:var(--cream);border-radius:var(--r2);padding:14px;border:1px solid var(--cream-d);}
+.stat-box .sv{font-size:22px;font-weight:900;color:var(--ink);}
+.stat-box .sl{font-size:10px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.4px;margin-top:2px;}
+
+/* LEADERBOARD ROW */
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--r2);margin-bottom:8px;}
+.lb-rank{font-size:16px;font-weight:900;width:24px;text-align:center;}
+.lb-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.lb-name{flex:1;font-size:13px;font-weight:700;}
+.lb-score{font-size:13px;font-weight:800;color:var(--amber-d);}
+
+/* SECTION LABEL */
+.sec-lbl{font-size:10px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;}
+
+/* PILL TAG */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;}
+
+/* INPUT */
+.inp{
+  width:100%;padding:14px 16px;border:2px solid var(--cream-d);border-radius:var(--r2);
+  font-size:16px;font-weight:600;background:var(--white);color:var(--ink);
+  font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s;
+}
+.inp:focus{border-color:var(--amber);}
+
+/* OTP */
+.otp-row{display:flex;gap:10px;}
+.otp-box{
+  flex:1;height:56px;border:2px solid var(--cream-d);border-radius:var(--r2);
+  text-align:center;font-size:24px;font-weight:900;background:var(--white);
+  color:var(--ink);font-family:'Nunito',sans-serif;outline:none;
+}
+.otp-box:focus{border-color:var(--amber);}
+
+/* QUIZ OPTION */
+.q-opt{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  border:2px solid var(--cream-d);border-radius:var(--r2);
+  background:var(--white);margin-bottom:10px;cursor:pointer;
+  transition:all .2s;
+}
+.q-opt:hover{border-color:var(--amber-mid);}
+.q-opt.sel{border-color:var(--amber);background:var(--amber-l);box-shadow:0 0 0 3px rgba(193,123,42,0.1);}
+.q-icon{font-size:28px;width:36px;text-align:center;}
+.q-text .ql{font-size:14px;font-weight:700;color:var(--ink);}
+.q-text .qs{font-size:11px;font-weight:500;color:var(--ink-3);}
+
+/* FLOW STEP */
+.flow-step{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--cream-d);}
+.flow-step:last-child{border:none;}
+.flow-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+
+/* CIBIL GAUGE */
+.cibil-gauge{position:relative;height:110px;margin:8px 0;}
+
+/* CONFETTI */
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confetti-fall 2s ease-in forwards;}
+
+/* SCRATCH CARD */
+.scratch{
+  background:linear-gradient(135deg,var(--amber-d),var(--amber));
+  border-radius:var(--r3);padding:22px;text-align:center;cursor:pointer;
+  position:relative;overflow:hidden;
+  box-shadow:0 6px 24px rgba(193,123,42,0.3);
+}
+.scratch::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.1);}
+.scratch::after{content:'';position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.08);}
+
+/* SHIMMER LOADING */
+.shimmer{
+  background:linear-gradient(90deg,var(--cream-d) 25%,#fff 50%,var(--cream-d) 75%);
+  background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px;
+}
+
+/* FUTURE CARD */
+.future-stat{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.future-stat:last-child{border:none;}
+.future-stat .fl{font-size:12px;color:rgba(255,255,255,0.55);}
+.future-stat .fv{font-size:12px;font-weight:800;color:var(--amber-mid);}
+.future-stat .fv.white{color:#fff;}
+.future-stat .fv.green{color:#5DCAA5;}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="device-wrap">
+
+  <!-- NAV DOTS -->
+  <div class="nav-bar-outer" id="navDots"></div>
+  <div class="nav-label" id="navLabel"></div>
+  <div class="nav-btns">
+    <button class="nav-btn" id="prevBtn" onclick="prev()">← Pichla</button>
+    <button class="nav-btn" id="nextBtn" onclick="next()">Agla →</button>
+  </div>
+
+  <!-- PHONE -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="notch"></div>
+
+      <!-- ══ S0: SPLASH ══ -->
+      <div class="screen active" id="s0">
+        <div style="flex:1;background:linear-gradient(175deg,#1A160E 0%,#3D2E14 50%,#5A3F14 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:60px;right:40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.2) 0%,transparent 70%);"></div>
+          <div style="position:absolute;bottom:80px;left:20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.1) 0%,transparent 70%);"></div>
+          <div class="anim-coin" style="font-size:80px;margin-bottom:20px;filter:drop-shadow(0 8px 24px rgba(193,123,42,0.4));">🪙</div>
+          <div style="font-size:40px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:6px;">Gullak</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:18px;text-align:center;line-height:1.6;" class="hi">अपना सपना, अपनी बचत।<br/>एक एक करके भरें।</div>
+
+          <!-- NEW: ITR FREE Day-1 badge -->
+          <div style="background:linear-gradient(135deg,#1A7A4A,#0D4A2C);border:2px solid #5DCAA5;border-radius:24px;padding:10px 20px;margin-bottom:24px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(26,122,74,0.5);">
+            <span style="font-size:18px;">🎁</span>
+            <div style="text-align:left;">
+              <div style="font-size:13px;font-weight:800;color:#fff;line-height:1;">ITR file karna FREE</div>
+              <div style="font-size:10px;color:#9FE1CB;margin-top:2px;">2 saal · humare saath</div>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="go(1)" style="max-width:280px;font-size:16px;">Gullak Shuru Karein 🚀</button>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:14px;line-height:1.5;text-align:center;">Yes Madam · Urban Company · Rapido · Swiggy<br/><span style="color:rgba(255,255,255,0.3);">Gig workers ke liye banaya</span></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:14px;cursor:pointer;">Pehle se account hai? Sign in</div>
+        </div>
+      </div>
+
+      <!-- ══ S1: AADHAAR ══ -->
+      <div class="screen" id="s1">
+        <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 28px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.2),transparent 70%);"></div>
+          <div style="font-size:26px;font-weight:900;color:#fff;margin-bottom:4px;">Gullak <span style="color:var(--amber-mid)">🪙</span></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);" class="hi">अपना सपना, अपनी बचत</div>
+        </div>
+        <div style="flex:1;padding:24px;overflow-y:auto;">
+          <!-- Progress dots -->
+          <div style="display:flex;gap:6px;margin-bottom:20px;">
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--amber);"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--cream-d);"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--cream-d);"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--cream-d);"></div>
+          </div>
+          <div class="t-micro muted" style="margin-bottom:8px;">Kadam 1 / 4 — Gullak Shuru</div>
+          <div class="t-title" style="margin-bottom:6px;">Apna Aadhaar dikhao</div>
+          <div class="t-body muted" style="margin-bottom:24px;">Sirf Aadhaar chahiye. Koi branch nahi, koi form nahi. 90 seconds mein sab ho jayega.</div>
+          <input class="inp" type="tel" placeholder="1234 5678 9012" maxlength="14" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--green-l);border-radius:var(--r1);padding:10px 12px;margin-bottom:20px;">
+            <i class="ti ti-shield-check" style="font-size:16px;color:var(--green);flex-shrink:0;"></i>
+            <span style="font-size:12px;font-weight:600;color:var(--green-d);">DigiLocker se verify. Aapka data kabhi store nahi hoga.</span>
+          </div>
+          <button class="btn-primary" onclick="go(2)">OTP Bhejo <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-2px;"></i></button>
+        </div>
+      </div>
+
+      <!-- ══ S2: OTP ══ -->
+      <div class="screen" id="s2">
+        <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 28px;">
+          <div style="font-size:26px;font-weight:900;color:#fff;">Gullak <span style="color:var(--amber-mid)">🪙</span></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);" class="hi">अपना सपना, अपनी बचत</div>
+        </div>
+        <div style="flex:1;padding:24px;overflow-y:auto;">
+          <div style="display:flex;gap:6px;margin-bottom:20px;">
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--amber);"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--amber);"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--cream-d);"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:var(--cream-d);"></div>
+          </div>
+          <div class="t-micro muted" style="margin-bottom:8px;">Kadam 2 / 4 — OTP Verify</div>
+          <div class="t-title" style="margin-bottom:6px;">OTP daalo</div>
+          <div class="t-body muted" style="margin-bottom:24px;">Aapke number pe bheja gaya. Auto-fill ho jayega — kuch karne ki zaroorat nahi.</div>
+          <div class="otp-row" style="margin-bottom:14px;">
+            <input class="otp-box" maxlength="1" value="4">
+            <input class="otp-box" maxlength="1" value="2">
+            <input class="otp-box" maxlength="1" value="9">
+            <input class="otp-box" maxlength="1" value="1">
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:24px;">30 seconds mein nahi aaya? <span style="color:var(--amber-d);cursor:pointer;">Dobara bhejo</span></div>
+          <button class="btn-primary" onclick="go(3)">Verify Karo ✓</button>
+        </div>
+      </div>
+
+      <!-- ══ S3: QUIZ ══ -->
+      <div class="screen" id="s3">
+        <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 20px;">
+          <div style="height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;margin-bottom:14px;">
+            <div style="width:50%;height:100%;background:var(--amber-mid);border-radius:2px;"></div>
+          </div>
+          <div class="t-micro" style="color:rgba(255,255,255,0.5);margin-bottom:6px;">Kadam 3 / 4 — Sapna Quiz</div>
+          <div style="font-size:18px;font-weight:800;color:#fff;line-height:1.3;">Aapka sabse bada sapna<br/>kya hai? 💭</div>
+        </div>
+        <div style="flex:1;padding:20px 20px 100px;overflow-y:auto;">
+          <div class="t-micro muted" style="margin-bottom:12px;">Sahi jawab chuniye — isi se aapka Gullak tailored banega</div>
+          <div class="q-opt sel" onclick="selQ(this,0)">
+            <div class="q-icon">🏠</div>
+            <div class="q-text"><div class="ql">Naya Ghar</div><div class="qs">Parivar ke liye bada aashiana</div></div>
+          </div>
+          <div class="q-opt" onclick="selQ(this,0)">
+            <div class="q-icon">📚</div>
+            <div class="q-text"><div class="ql">Bacchon ki Padhai</div><div class="qs">Unka kal roshan karo</div></div>
+          </div>
+          <div class="q-opt" onclick="selQ(this,0)">
+            <div class="q-icon">🛵</div>
+            <div class="q-text"><div class="ql">Apni Scooty</div><div class="qs">Swatantra aana-jaana, zyada kamai</div></div>
+          </div>
+          <div class="q-opt" onclick="selQ(this,0)">
+            <div class="q-icon">🏥</div>
+            <div class="q-text"><div class="ql">Parivar ki Sehat</div><div class="qs">Emergency ke liye suraksha</div></div>
+          </div>
+          <div class="q-opt" onclick="selQ(this,0)">
+            <div class="q-icon">✨</div>
+            <div class="q-text"><div class="ql">Apna Sapna Likho</div><div class="qs">Khud set karo apna goal</div></div>
+          </div>
+          <button class="btn-primary" onclick="go(4)">Aage Badho →</button>
+        </div>
+      </div>
+
+      <!-- ══ S4: JAR SETUP ══ -->
+      <div class="screen" id="s4">
+        <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 20px;">
+          <div style="height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;margin-bottom:14px;">
+            <div style="width:75%;height:100%;background:var(--amber-mid);border-radius:2px;"></div>
+          </div>
+          <div class="t-micro" style="color:rgba(255,255,255,0.5);margin-bottom:6px;">Kadam 4 / 4 — Gullak Banao</div>
+          <div style="font-size:18px;font-weight:800;color:#fff;">Aapke Gullak tayaar ho rahe hain 🪙</div>
+        </div>
+        <div style="flex:1;padding:20px;overflow-y:auto;padding-bottom:24px;">
+          <div class="t-body muted" style="margin-bottom:16px;">Har kamai ka 10% apne-aap alag ho jayega. UPI se directly. Koi mehnat nahi.</div>
+          <!-- Jars -->
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-pad">
+              <div class="sec-lbl" style="margin-bottom:14px;">Aapke 3 Gullak</div>
+              <div style="display:flex;gap:16px;justify-content:center;padding:4px 0 8px;">
+                <div style="text-align:center;">
+                  <div class="jar-wrap">
+                    <div class="jar-body"><div class="jar-liquid" style="height:0%;background:linear-gradient(to top,#C17B2A,#E8A84A);"></div><div class="jar-shine"></div></div>
+                    <div class="jar-coin" style="background:var(--amber-mid);border-color:var(--amber-d);"></div>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:var(--ink);margin-top:6px;">🏠 Naya Ghar</div>
+                  <div style="font-size:10px;font-weight:600;color:var(--amber-d);">₹50,000</div>
+                </div>
+                <div style="text-align:center;">
+                  <div class="jar-wrap">
+                    <div class="jar-body"><div class="jar-liquid" style="height:0%;background:linear-gradient(to top,#993556,#ED93B1);"></div><div class="jar-shine"></div></div>
+                    <div class="jar-coin" style="background:#ED93B1;border-color:#993556;"></div>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:var(--ink);margin-top:6px;">📚 Beti Padhai</div>
+                  <div style="font-size:10px;font-weight:600;color:#993556;">₹12,000</div>
+                </div>
+                <div style="text-align:center;">
+                  <div class="jar-wrap">
+                    <div class="jar-body"><div class="jar-liquid" style="height:0%;background:linear-gradient(to top,#0F6E56,#5DCAA5);"></div><div class="jar-shine"></div></div>
+                    <div class="jar-coin" style="background:#5DCAA5;border-color:#0F6E56;"></div>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:var(--ink);margin-top:6px;">🛡️ Suraksha</div>
+                  <div style="font-size:10px;font-weight:600;color:var(--green-d);">₹400 / mah</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- FD explain -->
+          <div style="background:var(--green-l);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;border:1px solid rgba(26,122,74,0.15);">
+            <div style="font-size:11px;font-weight:800;color:var(--green-d);margin-bottom:6px;">💰 Paisa kahan jayega?</div>
+            <div style="font-size:12px;font-weight:600;color:var(--green-d);line-height:1.6;">Federal Bank mein aapke naam pe savings account. ₹900 hone par automatically FD ban jayega — 6.7% interest. DICGC se ₹5 lakh insured.</div>
+          </div>
+          <button class="btn-primary" onclick="go(5)">Pehla Gullak Bharo — ₹100 🪙</button>
+        </div>
+      </div>
+
+      <!-- ══ S5: HOME ══ -->
+      <div class="screen" id="s5">
+        <div class="body-scroll" style="padding-bottom:80px;">
+
+          <!-- Hero -->
+          <div class="hero-header">
+            <div class="status-bar" style="padding-top:0;padding-bottom:10px;background:transparent;">
+              <span class="sb-time" style="color:rgba(255,255,255,0.8);">9:41</span>
+              <div class="sb-icons" style="color:rgba(255,255,255,0.7);">
+                <i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+              <div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:2px;">Namaste,</div>
+                <div style="font-size:22px;font-weight:900;color:#fff;">Meena behen 🌸</div>
+              </div>
+              <div class="score-pill anim-pulse" onclick="go(9)" style="cursor:pointer;">
+                <i class="ti ti-star" style="font-size:14px;color:var(--amber-mid);"></i>
+                <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);">Score</span>
+                <span class="sn">824</span>
+              </div>
+            </div>
+            <!-- Total savings -->
+            <div style="margin-bottom:14px;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:4px;">Aapne abhi tak bachaya</div>
+              <div style="font-size:36px;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1;">₹14,300</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+                <i class="ti ti-shield-check" style="font-size:12px;color:#5DCAA5;"></i>
+                <span style="font-size:11px;color:#5DCAA5;font-weight:600;">RBI dwara ₹5 lakh tak surakshit</span>
+              </div>
+            </div>
+            <!-- FD nudge -->
+            <div onclick="go(10)" style="background:rgba(193,123,42,0.15);border:1px solid rgba(193,123,42,0.25);border-radius:var(--r2);padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <div style="width:32px;height:32px;border-radius:50%;background:var(--amber-d);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="ti ti-coin-rupee" style="font-size:16px;color:#fff;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:700;color:var(--amber-mid);">Beti gullak ₹900 ke kareeb!</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.5);">Yes Madam ₹100 bonus dega → FD ban jayega</div>
+              </div>
+              <i class="ti ti-chevron-right" style="color:var(--amber-mid);font-size:16px;"></i>
+            </div>
+
+            <!-- NEW: ITR FREE chip -->
+            <div onclick="go(13)" style="background:linear-gradient(135deg,rgba(26,122,74,0.2),rgba(13,74,44,0.3));border:1px solid rgba(93,202,165,0.4);border-radius:var(--r2);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:10px;">
+              <div style="width:30px;height:30px;border-radius:50%;background:#1A7A4A;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">🎁</div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:800;color:#5DCAA5;">Aapka ITR — humare saath FREE</div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.5);">Bank loan + visa + school admission ke liye chahiye</div>
+              </div>
+              <i class="ti ti-chevron-right" style="color:#5DCAA5;font-size:16px;"></i>
+            </div>
+          </div>
+
+          <!-- Sapna entry card -->
+          <div style="padding:16px 16px 0;">
+            <div onclick="go(11)" class="card" style="background:linear-gradient(135deg,#1A160E,#3D2E14,#5A3F14);cursor:pointer;margin-bottom:14px;">
+              <div style="padding:16px 18px;display:flex;align-items:center;gap:14px;">
+                <div style="width:52px;height:52px;border-radius:50%;background:rgba(193,123,42,0.2);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🛵</div>
+                <div style="flex:1;">
+                  <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">
+                    <span style="font-size:13px;font-weight:800;color:#fff;">Apna Sapna Jaano</span>
+                    <span class="badge badge-new">NEW</span>
+                  </div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.45);">Raah · Mera Sapna · Future Meena</div>
+                </div>
+                <i class="ti ti-chevron-right" style="color:rgba(255,255,255,0.4);font-size:18px;"></i>
+              </div>
+            </div>
+
+            <div class="sec-lbl">Aapke Gullak</div>
+
+            <!-- Gullak 1 -->
+            <div class="card" style="margin-bottom:12px;cursor:pointer;" onclick="go(6)">
+              <div style="padding:16px 18px;">
+                <div style="display:flex;gap:14px;align-items:center;">
+                  <div style="width:56px;height:56px;border-radius:14px;background:#FDF3E3;position:relative;overflow:hidden;flex-shrink:0;">
+                    <div style="position:absolute;bottom:0;left:0;right:0;height:47%;background:linear-gradient(to top,#C17B2A,#E8A84A);border-radius:0 0 10px 10px;"></div>
+                    <div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);width:16px;height:7px;background:#E8A84A;border-radius:8px;border:1.5px solid #C17B2A;"></div>
+                  </div>
+                  <div style="flex:1;">
+                    <div style="font-size:13px;font-weight:800;margin-bottom:2px;">Naya Ghar 🏠</div>
+                    <div style="font-size:11px;color:var(--ink-3);margin-bottom:8px;">June 2027 · Federal Bank FD</div>
+                    <div class="pbar"><div class="pbar-fill" style="width:47%;"></div></div>
+                    <div style="display:flex;justify-content:space-between;margin-top:5px;">
+                      <span style="font-size:11px;font-weight:700;color:var(--amber-d);">₹5,640 / ₹12,000</span>
+                      <span style="font-size:10px;font-weight:700;color:var(--ink-3);">47%</span>
+                    </div>
+                  </div>
+                  <i class="ti ti-chevron-right" style="font-size:18px;color:var(--ink-4);"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gullak 2 -->
+            <div class="card" style="margin-bottom:12px;cursor:pointer;" onclick="go(7)">
+              <div style="padding:16px 18px;">
+                <div style="display:flex;gap:14px;align-items:center;">
+                  <div style="width:56px;height:56px;border-radius:14px;background:#FBEAF0;position:relative;overflow:hidden;flex-shrink:0;">
+                    <div style="position:absolute;bottom:0;left:0;right:0;height:28%;background:linear-gradient(to top,#993556,#ED93B1);border-radius:0 0 10px 10px;"></div>
+                    <div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);width:16px;height:7px;background:#ED93B1;border-radius:8px;border:1.5px solid #993556;"></div>
+                  </div>
+                  <div style="flex:1;">
+                    <div style="font-size:13px;font-weight:800;margin-bottom:2px;">Apni Scooty 🛵</div>
+                    <div style="font-size:11px;color:var(--ink-3);margin-bottom:8px;">Activa 6G · March 2028</div>
+                    <div class="pbar"><div class="pbar-fill" style="width:28%;background:linear-gradient(90deg,#993556,#ED93B1);"></div></div>
+                    <div style="display:flex;justify-content:space-between;margin-top:5px;">
+                      <span style="font-size:11px;font-weight:700;color:#993556;">₹8,400 / ₹30,000</span>
+                      <span style="font-size:10px;font-weight:700;color:var(--ink-3);">28%</span>
+                    </div>
+                  </div>
+                  <i class="ti ti-chevron-right" style="font-size:18px;color:var(--ink-4);"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gullak 3 - Emergency -->
+            <div class="card" style="margin-bottom:16px;cursor:pointer;" onclick="go(8)">
+              <div style="padding:16px 18px;">
+                <div style="display:flex;gap:14px;align-items:center;">
+                  <div style="width:56px;height:56px;border-radius:14px;background:#E8F7EF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <i class="ti ti-shield-heart" style="font-size:28px;color:#1A7A4A;"></i>
+                  </div>
+                  <div style="flex:1;">
+                    <div style="font-size:13px;font-weight:800;margin-bottom:2px;">Suraksha Kosh 🛡️</div>
+                    <div style="font-size:11px;color:var(--ink-3);margin-bottom:8px;">Kabhi bhi nikal sakti hain</div>
+                    <div class="pbar"><div class="pbar-fill" style="width:65%;background:linear-gradient(90deg,#0F6E56,#5DCAA5);"></div></div>
+                    <div style="display:flex;justify-content:space-between;margin-top:5px;">
+                      <span style="font-size:11px;font-weight:700;color:var(--green-d);">₹260 / ₹400</span>
+                      <span style="font-size:10px;font-weight:700;color:var(--ink-3);">65%</span>
+                    </div>
+                  </div>
+                  <i class="ti ti-chevron-right" style="font-size:18px;color:var(--ink-4);"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <button class="bn-item on"><i class="ti ti-home"></i><span class="bn-label">Ghar</span></button>
+          <button class="bn-item" onclick="go(11)"><i class="ti ti-stars"></i><span class="bn-label">Sapna</span></button>
+          <button class="bn-item" onclick="go(9)"><i class="ti ti-trophy"></i><span class="bn-label">Score</span></button>
+          <button class="bn-item" onclick="go(12)"><i class="ti ti-user"></i><span class="bn-label">Profile</span></button>
+        </div>
+      </div>
+
+      <!-- ══ S6: GULLAK NAYA GHAR ══ -->
+      <div class="screen" id="s6">
+        <div style="background:linear-gradient(175deg,#2B1A08,#4A2E10);padding:44px 22px 24px;">
+          <button class="back-btn" onclick="go(5)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;">Naya Ghar 🏠</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">June 2027 · Federal Bank FD</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="background:linear-gradient(135deg,#2B1A08,#4A2E10);padding:20px;border-radius:var(--r3) var(--r3) 0 0;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(193,123,42,0.15);"></div>
+              <div style="text-align:center;font-size:64px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.3));">🏠</div>
+              <div style="text-align:center;margin-top:8px;font-size:12px;color:rgba(255,255,255,0.55);">47% complete</div>
+            </div>
+            <div style="padding:16px 18px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div><div style="font-size:11px;color:var(--ink-3);">Abhi tak jama</div><div style="font-size:24px;font-weight:900;color:var(--amber-d);">₹5,640</div></div>
+                <div style="text-align:right;"><div style="font-size:11px;color:var(--ink-3);">Lakshya</div><div style="font-size:18px;font-weight:800;color:var(--ink);">₹12,000</div></div>
+              </div>
+              <div class="pbar" style="height:10px;margin-bottom:6px;"><div class="pbar-fill" style="width:47%;"></div></div>
+              <div style="font-size:11px;font-weight:600;color:var(--ink-3);text-align:center;">7 mahine mein poori hogi · ₹450/hafta</div>
+            </div>
+          </div>
+          <div style="background:var(--green-l);border-radius:var(--r2);padding:12px 14px;margin-bottom:14px;border:1px solid rgba(26,122,74,0.15);display:flex;gap:10px;align-items:flex-start;">
+            <i class="ti ti-calendar-due" style="font-size:16px;color:var(--green);margin-top:1px;"></i>
+            <div style="font-size:12px;font-weight:600;color:var(--green-d);line-height:1.5;"><strong>Admission deadline:</strong> 15 April 2027 · Ramjas Public School, Sec 9</div>
+          </div>
+          <button class="btn-primary" style="margin-bottom:10px;" onclick="go(5)">Aur Paisa Daalein +</button>
+          <button class="btn-secondary" onclick="go(5)">Ghar Wapas</button>
+        </div>
+      </div>
+
+      <!-- ══ S7: GULLAK SCOOTY ══ -->
+      <div class="screen" id="s7">
+        <div style="background:linear-gradient(175deg,#0A1A35,#1A3A6A);padding:44px 22px 24px;">
+          <button class="back-btn" onclick="go(5)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;">Apni Scooty 🛵</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">Activa 6G · March 2028</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="background:linear-gradient(135deg,#0A1A35,#1A3A6A);padding:20px;text-align:center;border-radius:var(--r3) var(--r3) 0 0;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:10px;right:14px;background:rgba(255,255,255,0.12);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:#fff;">28%</div>
+              <div style="font-size:72px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.4));">🛵</div>
+              <div style="font-size:12px;font-style:italic;color:rgba(255,255,255,0.6);margin-top:8px;">"Apni kamai se. Bina udhaar."</div>
+            </div>
+            <div style="padding:16px 18px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div><div style="font-size:11px;color:var(--ink-3);">Abhi tak jama</div><div style="font-size:24px;font-weight:900;color:#185FA5;">₹8,400</div></div>
+                <div style="text-align:right;"><div style="font-size:11px;color:var(--ink-3);">Down payment</div><div style="font-size:18px;font-weight:800;color:var(--ink);">₹30,000</div></div>
+              </div>
+              <div class="pbar" style="height:10px;margin-bottom:6px;"><div class="pbar-fill" style="width:28%;background:linear-gradient(90deg,#185FA5,#378ADD);"></div></div>
+              <div style="font-size:11px;font-weight:600;color:var(--ink-3);text-align:center;">22 mahine mein poori · ₹980/hafta</div>
+            </div>
+          </div>
+          <div style="background:var(--purple-l);border-radius:var(--r2);padding:12px 14px;margin-bottom:14px;border:1px solid rgba(91,45,158,0.12);display:flex;gap:10px;align-items:flex-start;">
+            <i class="ti ti-bulb" style="font-size:16px;color:var(--purple);margin-top:1px;"></i>
+            <div style="font-size:12px;font-weight:600;color:var(--purple);line-height:1.5;">Scooty milne ke baad +₹3,600/mah extra kamai — 6 aur bookings possible!</div>
+          </div>
+          <button class="btn-primary" style="margin-bottom:10px;" onclick="go(5)">Aur Paisa Daalein +</button>
+          <button class="btn-secondary" onclick="go(13)">Loan Options Dekho →</button>
+        </div>
+      </div>
+
+      <!-- ══ S8: SURAKSHA KOSH ══ -->
+      <div class="screen" id="s8">
+        <div style="background:linear-gradient(175deg,#0A2E1A,#0F4A2C);padding:44px 22px 24px;">
+          <button class="back-btn" onclick="go(5)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;">Suraksha Kosh 🛡️</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">Kabhi bhi nikal sakti hain</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="background:linear-gradient(135deg,#0A2E1A,#0F4A2C);padding:20px;text-align:center;border-radius:var(--r3) var(--r3) 0 0;">
+              <div style="font-size:64px;margin-bottom:8px;">🛡️</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;font-weight:700;">Aapki dhal</div>
+              <div style="font-size:32px;font-weight:900;color:#5DCAA5;">₹260 bachaye</div>
+            </div>
+            <div style="padding:16px 18px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;font-weight:700;">Emergency target</span><span class="pill" style="background:var(--green-l);color:var(--green-d);">1 mahine ki kamai</span></div>
+              <div class="pbar" style="height:10px;margin-bottom:6px;"><div class="pbar-fill" style="width:65%;background:linear-gradient(90deg,#0F6E56,#5DCAA5);"></div></div>
+              <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;font-weight:700;color:var(--green-d);">₹260 / ₹400</span><span style="font-size:10px;font-weight:600;color:var(--ink-3);">₹140 baki</span></div>
+            </div>
+          </div>
+          <div style="background:var(--red-l);border-radius:var(--r2);padding:12px 14px;margin-bottom:14px;border:1px solid rgba(184,50,50,0.12);display:flex;gap:10px;">
+            <i class="ti ti-bolt" style="font-size:16px;color:var(--red);flex-shrink:0;margin-top:1px;"></i>
+            <div style="font-size:12px;font-weight:600;color:var(--red);line-height:1.5;"><strong>Turant withdrawal:</strong> 60 seconds mein UPI pe paisa. Koi penalty nahi. Kabhi nahi.</div>
+          </div>
+          <button class="btn-secondary" style="margin-bottom:10px;" onclick="go(5)">Paisa Nikalein ↓</button>
+          <button class="btn-primary" onclick="go(5)">Aur Save Karein +</button>
+        </div>
+      </div>
+
+      <!-- ══ S9: SAVING SCORE ══ -->
+      <div class="screen" id="s9">
+        <div class="body-scroll" style="padding-bottom:80px;">
+          <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 24px;">
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;">Saving Score</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+              <div style="font-size:52px;font-weight:900;color:var(--amber-mid);letter-spacing:-2px;" id="scoreDisplay">824</div>
+              <div style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.3);">/ 1000</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="padding:4px 12px;background:rgba(193,123,42,0.2);border:1px solid rgba(193,123,42,0.3);border-radius:20px;font-size:11px;font-weight:700;color:var(--amber-mid);">🏆 Top 3% savers in aapka area</div>
+            </div>
+          </div>
+
+          <div style="padding:16px 16px 0;">
+
+            <!-- Leaderboard -->
+            <div class="sec-lbl">Aapka Mohalla Leaderboard</div>
+            <div class="card" style="margin-bottom:14px;">
+              <div style="padding:14px 16px;">
+                <div class="lb-row" style="background:linear-gradient(135deg,#FDF0D0,#FFF8E8);border:1.5px solid rgba(193,123,42,0.25);">
+                  <div class="lb-rank" style="color:var(--amber-d);">🥇</div>
+                  <div class="lb-avatar" style="background:var(--amber-l);">👩</div>
+                  <div style="flex:1;"><div class="lb-name">Sunita (Sarojini)</div><div style="font-size:10px;font-weight:600;color:var(--ink-3);">₹24,000 bachaya</div></div>
+                  <div class="lb-score">892</div>
+                </div>
+                <div class="lb-row" style="background:linear-gradient(135deg,#F0F0F0,#F8F8F8);border:1.5px solid rgba(0,0,0,0.08);">
+                  <div class="lb-rank" style="color:#888;">🥈</div>
+                  <div class="lb-avatar" style="background:#F0F0F0;">👩</div>
+                  <div style="flex:1;"><div class="lb-name">Kavita (Lajpat)</div><div style="font-size:10px;font-weight:600;color:var(--ink-3);">₹19,500 bachaya</div></div>
+                  <div class="lb-score">856</div>
+                </div>
+                <div class="lb-row" style="background:linear-gradient(135deg,var(--amber-l),#FFFDF8);border:2px solid var(--amber);box-shadow:0 0 0 3px rgba(193,123,42,0.1);">
+                  <div class="lb-rank" style="color:var(--amber);">⭐</div>
+                  <div class="lb-avatar" style="background:var(--amber-l);">👩</div>
+                  <div style="flex:1;"><div class="lb-name" style="color:var(--amber-d);">Aap — Meena</div><div style="font-size:10px;font-weight:600;color:var(--amber-d);">₹14,300 bachaya</div></div>
+                  <div class="lb-score">824</div>
+                </div>
+                <div class="lb-row" style="background:var(--cream);">
+                  <div class="lb-rank" style="color:var(--ink-3);">4</div>
+                  <div class="lb-avatar" style="background:var(--cream-d);">👩</div>
+                  <div style="flex:1;"><div class="lb-name">Rani (Uttam Nagar)</div><div style="font-size:10px;font-weight:600;color:var(--ink-3);">₹9,800 bachaya</div></div>
+                  <div class="lb-score">761</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Score breakdown -->
+            <div class="sec-lbl">Score kaise bana?</div>
+            <div class="card" style="margin-bottom:14px;">
+              <div style="padding:14px 16px;">
+                <div class="flow-step">
+                  <div class="flow-num" style="background:var(--green-l);color:var(--green-d);">🔥</div>
+                  <div style="flex:1;"><div style="font-size:12px;font-weight:700;">9 mahine ki streak</div><div style="font-size:11px;color:var(--ink-3);">Lagatar saving — kabhi nahi rukein</div></div>
+                  <div style="font-size:14px;font-weight:800;color:var(--green-d);">+320</div>
+                </div>
+                <div class="flow-step">
+                  <div class="flow-num" style="background:var(--amber-l);color:var(--amber-d);">💸</div>
+                  <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Windfall intercept</div><div style="font-size:11px;color:var(--ink-3);">Badi kamai mein save kiya</div></div>
+                  <div style="font-size:14px;font-weight:800;color:var(--amber-d);">+240</div>
+                </div>
+                <div class="flow-step">
+                  <div class="flow-num" style="background:var(--blue-l);color:var(--blue);">🏦</div>
+                  <div style="flex:1;"><div style="font-size:12px;font-weight:700;">3 FD loans time pe wapas</div><div style="font-size:11px;color:var(--ink-3);">Repayment discipline</div></div>
+                  <div style="font-size:14px;font-weight:800;color:var(--blue);">+180</div>
+                </div>
+                <div class="flow-step">
+                  <div class="flow-num" style="background:var(--purple-l);color:var(--purple);">📋</div>
+                  <div style="flex:1;"><div style="font-size:12px;font-weight:700;">ITR file</div><div style="font-size:11px;color:var(--ink-3);">2 saal ka tax record</div></div>
+                  <div style="font-size:14px;font-weight:800;color:var(--purple);">+84</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scratch card -->
+            <div class="scratch" style="margin-bottom:14px;" onclick="alert('🎉 Mubarak ho! ₹75 beauty cashback mila! Scratch se jeet gaye!')">
+              <div style="position:relative;z-index:1;">
+                <div style="font-size:32px;margin-bottom:8px;">🎁</div>
+                <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:4px;">4-hafta Streak Reward!</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.8);">Tap karke scratch karo → inam pao</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <button class="bn-item" onclick="go(5)"><i class="ti ti-home"></i><span class="bn-label">Ghar</span></button>
+          <button class="bn-item" onclick="go(11)"><i class="ti ti-stars"></i><span class="bn-label">Sapna</span></button>
+          <button class="bn-item on"><i class="ti ti-trophy"></i><span class="bn-label">Score</span></button>
+          <button class="bn-item" onclick="go(12)"><i class="ti ti-user"></i><span class="bn-label">Profile</span></button>
+        </div>
+      </div>
+
+      <!-- ══ S10: FD FLOW ══ -->
+      <div class="screen" id="s10">
+        <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 24px;">
+          <button class="back-btn" onclick="go(5)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:20px;font-weight:900;color:#fff;">₹900 + ₹100 = FD 🏦</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">Paisa kahan jaata hai?</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div style="background:var(--amber-l);border-radius:var(--r3);padding:18px;text-align:center;margin-bottom:14px;border:1px solid rgba(193,123,42,0.2);">
+            <div style="font-size:11px;font-weight:800;color:var(--amber-d);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Jaadu ka formula</div>
+            <div style="font-size:28px;font-weight:900;color:var(--amber-d);">₹900 + ₹100 = ₹1,000 FD</div>
+            <div style="font-size:12px;font-weight:600;color:var(--ink-3);margin-top:4px;">Aap save karo, Yes Madam top-up kare</div>
+          </div>
+          <div class="card" style="margin-bottom:14px;">
+            <div style="padding:6px 16px 14px;">
+              <div class="flow-step">
+                <div class="flow-num" style="background:var(--blue-l);color:var(--blue);">1</div>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Aapne bachaya</div><div style="font-size:11px;color:var(--ink-3);">52 dino mein, thoda-thoda</div></div>
+                <div style="font-size:16px;font-weight:900;color:var(--blue);">₹900</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num" style="background:var(--green-l);color:var(--green-d);">2</div>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Yes Madam ne diya</div><div style="font-size:11px;color:var(--ink-3);">Loyalty bonus, har ₹900 par</div></div>
+                <div style="font-size:16px;font-weight:900;color:var(--green-d);">+₹100</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num" style="background:var(--amber-l);color:var(--amber-d);">3</div>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Federal Bank FD bana</div><div style="font-size:11px;color:var(--ink-3);">Aapke naam pe, DICGC insured</div></div>
+                <div style="font-size:14px;font-weight:800;color:var(--amber-d);">6.7% 🎯</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--green-l);border-radius:var(--r2);padding:14px;margin-bottom:14px;border:1px solid rgba(26,122,74,0.15);">
+            <div style="font-size:11px;font-weight:800;color:var(--green-d);margin-bottom:8px;">Gullak kabhi paisa nahi rakhta</div>
+            <div style="font-size:12px;font-weight:600;color:var(--green-d);line-height:1.6;">Paisa hamesha aapka, aapke naam pe, RBI-regulated Federal Bank mein. Gullak sirf direction deta hai — experience banata hai.</div>
+          </div>
+          <button class="btn-primary" onclick="go(5)">Samajh Gaye! Ghar Wapas</button>
+        </div>
+      </div>
+
+      <!-- ══ S11: SAPNA — RAAH ══ -->
+      <div class="screen" id="s11">
+        <div style="background:linear-gradient(175deg,#1A160E,#2d2b6b,#3d3585);padding:44px 22px 20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.15),transparent 70%);"></div>
+          <button class="back-btn" onclick="go(5)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Apna Sapna Jaano</div>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;">Meena ki Scooty 🛵</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">₹30,000 target · March 2028</div>
+        </div>
+        <!-- Tabs -->
+        <div style="display:flex;background:#fff;border-bottom:1px solid var(--cream-d);">
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--amber-d);border-bottom:2.5px solid var(--amber);cursor:pointer;">Raah</div>
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;" onclick="go(14)">Mera Sapna</div>
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;" onclick="go(15)">Future Meena</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 80px;">
+
+          <!-- Dream visual -->
+          <div style="background:linear-gradient(160deg,#1A160E,#2d2b6b);border-radius:var(--r3);overflow:hidden;margin-bottom:14px;">
+            <div style="height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+              <div style="font-size:72px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.5));">🛵</div>
+            </div>
+            <div style="padding:0 16px 16px;">
+              <div class="pbar" style="margin-bottom:6px;"><div class="pbar-fill" style="width:28%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <span style="color:rgba(255,255,255,0.6);font-weight:600;">₹8,400 saved</span>
+                <span style="color:var(--amber-mid);font-weight:800;">28% done</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--purple-l);border-radius:var(--r2);padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;">
+            <span style="font-size:18px;">✨</span>
+            <div style="font-size:12px;font-weight:600;color:var(--purple);line-height:1.6;">Is raftaar pe, <strong>March 2028</strong> tak aapki scooty aapke paas hogi. Har booking ek kilometre aage.</div>
+          </div>
+
+          <div class="sec-lbl">Gullak Raah — Milestones</div>
+
+          <!-- M1 done -->
+          <div class="ms-item">
+            <div class="ms-dot-col"><div class="ms-dot done anim-pop"><i class="ti ti-check" style="font-size:12px;"></i></div><div class="ms-line" style="background:var(--amber);"></div></div>
+            <div class="ms-card done">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:800;">Ignition On 🔑</span><span class="badge badge-done">Unlock hua</span></div>
+              <div style="font-size:11px;color:var(--ink-3);margin-bottom:6px;">₹5,000 save — Jan 2026</div>
+              <div class="reward-chip unlocked"><i class="ti ti-gift" style="font-size:12px;"></i>₹50 fuel cashback + Badge mila!</div>
+            </div>
+          </div>
+
+          <!-- M2 current -->
+          <div class="ms-item">
+            <div class="ms-dot-col"><div class="ms-dot cur anim-pulse"><i class="ti ti-motorbike" style="font-size:11px;"></i></div><div class="ms-line" style="background:var(--cream-d);"></div></div>
+            <div class="ms-card cur">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:800;">Pehla Gear ⚙️</span><span class="badge badge-cur">Aap yahan hain</span></div>
+              <div style="font-size:11px;color:var(--ink-3);margin-bottom:6px;">₹10,000 target · ₹1,600 aur bachao</div>
+              <div class="reward-chip current"><i class="ti ti-credit-card" style="font-size:12px;"></i>Gullak Credit ₹5,000 unlock hoga — bina paperwork</div>
+            </div>
+          </div>
+
+          <!-- M3 locked -->
+          <div class="ms-item">
+            <div class="ms-dot-col"><div class="ms-dot lock"><i class="ti ti-lock" style="font-size:11px;"></i></div><div class="ms-line" style="background:var(--cream-d);"></div></div>
+            <div class="ms-card lock">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:800;">Half Tank ⛽</span><span class="badge badge-lock">Locked</span></div>
+              <div style="font-size:11px;color:var(--ink-3);margin-bottom:6px;">₹15,000 · ₹6,600 aur bachao</div>
+              <div class="reward-chip locked"><i class="ti ti-gift" style="font-size:12px;"></i>Helmet + accessory voucher unlock hoga</div>
+            </div>
+          </div>
+
+          <!-- M4 locked -->
+          <div class="ms-item">
+            <div class="ms-dot-col"><div class="ms-dot lock"><i class="ti ti-lock" style="font-size:11px;"></i></div></div>
+            <div class="ms-card lock" style="opacity:.5;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:800;">Scooty Teri Hai 🛵</span><span class="badge badge-lock">Final Unlock</span></div>
+              <div style="font-size:11px;color:var(--ink-3);margin-bottom:6px;">₹30,000 · Woh bada din</div>
+              <div class="reward-chip locked" style="filter:blur(3px);"><i class="ti ti-confetti" style="font-size:12px;"></i>Showroom booking + chabi ka din</div>
+            </div>
+          </div>
+
+        </div>
+        <div class="bottom-nav">
+          <button class="bn-item" onclick="go(5)"><i class="ti ti-home"></i><span class="bn-label">Ghar</span></button>
+          <button class="bn-item on"><i class="ti ti-stars"></i><span class="bn-label">Sapna</span></button>
+          <button class="bn-item" onclick="go(9)"><i class="ti ti-trophy"></i><span class="bn-label">Score</span></button>
+          <button class="bn-item" onclick="go(12)"><i class="ti ti-user"></i><span class="bn-label">Profile</span></button>
+        </div>
+      </div>
+
+      <!-- ══ S12: PROFILE / CIBIL ══ -->
+      <div class="screen" id="s12">
+        <div class="body-scroll" style="padding-bottom:80px;">
+          <div style="background:linear-gradient(175deg,#1A160E,#3D2E14);padding:44px 22px 28px;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+              <div style="width:60px;height:60px;border-radius:50%;background:var(--amber-l);display:flex;align-items:center;justify-content:center;font-size:30px;border:3px solid var(--amber-mid);">👩</div>
+              <div>
+                <div style="font-size:18px;font-weight:900;color:#fff;">Meena behen</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.45);">Yes Madam · Delhi</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="background:rgba(255,255,255,0.08);border-radius:var(--r2);padding:12px;"><div style="font-size:20px;font-weight:900;color:var(--amber-mid);">₹14,300</div><div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.45);margin-top:2px;">Total Bachaya</div></div>
+              <div style="background:rgba(255,255,255,0.08);border-radius:var(--r2);padding:12px;"><div style="font-size:20px;font-weight:900;color:var(--amber-mid);">9</div><div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.45);margin-top:2px;">Mahine ki Streak 🔥</div></div>
+            </div>
+          </div>
+
+          <div style="padding:16px 16px 0;">
+            <div class="sec-lbl">Aapki CIBIL Growth</div>
+            <div class="card" style="margin-bottom:14px;">
+              <div style="background:var(--ink);padding:20px;border-radius:var(--r3) var(--r3) 0 0;">
+                <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:4px;">Aaj aapka CIBIL</div>
+                <div class="cibil-gauge">
+                  <svg viewBox="0 0 220 110" style="width:100%;height:100%;">
+                    <path d="M 20 100 A 90 90 0 0 1 200 100" fill="none" stroke="#333" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M 20 100 A 90 90 0 0 1 158 36" fill="none" stroke="#5DCAA5" stroke-width="14" stroke-linecap="round"/>
+                    <text x="110" y="80" text-anchor="middle" font-size="38" font-weight="900" fill="#5DCAA5">742</text>
+                    <text x="110" y="100" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.4)">out of 900</text>
+                  </svg>
+                </div>
+                <div style="display:inline-block;padding:4px 12px;background:rgba(26,122,74,0.2);border-radius:20px;border:1px solid rgba(93,202,165,0.3);">
+                  <span style="font-size:11px;font-weight:700;color:#5DCAA5;">Acha · Loan eligible ✓</span>
+                </div>
+              </div>
+              <div style="padding:14px 16px;">
+                <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:10px;">Aapka safar</div>
+                <svg viewBox="0 0 300 80" style="width:100%;height:80px;">
+                  <line x1="20" y1="68" x2="280" y2="68" stroke="var(--cream-d)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <polyline points="20,68 80,62 140,48 200,32 260,14" fill="none" stroke="var(--green-d)" stroke-width="2.5"/>
+                  <circle cx="20" cy="68" r="5" fill="var(--red)"/>
+                  <circle cx="80" cy="62" r="4" fill="var(--ink-3)"/>
+                  <circle cx="140" cy="48" r="4" fill="var(--amber-d)"/>
+                  <circle cx="200" cy="32" r="4" fill="var(--green)"/>
+                  <circle cx="260" cy="14" r="6" fill="var(--green-d)"/>
+                  <text x="20" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">Pehle</text>
+                  <text x="80" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">M3</text>
+                  <text x="80" y="54" text-anchor="middle" font-size="9" fill="var(--ink-3)">580</text>
+                  <text x="140" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">M6</text>
+                  <text x="140" y="40" text-anchor="middle" font-size="9" fill="var(--amber-d)">650</text>
+                  <text x="200" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">M9</text>
+                  <text x="200" y="24" text-anchor="middle" font-size="9" fill="var(--green)">710</text>
+                  <text x="260" y="80" text-anchor="middle" font-size="8" fill="var(--ink-3)">Aaj</text>
+                  <text x="260" y="6" text-anchor="middle" font-size="11" fill="var(--green-d)" font-weight="700">742</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sec-lbl">Quick Links</div>
+            <div class="card" style="margin-bottom:14px;">
+              <div style="padding:6px 0;">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--cream-d);" onclick="go(10)">
+                  <div style="width:36px;height:36px;border-radius:10px;background:var(--amber-l);display:flex;align-items:center;justify-content:center;"><i class="ti ti-building-bank" style="font-size:18px;color:var(--amber-d);"></i></div>
+                  <div style="flex:1;font-size:13px;font-weight:700;">Paisa Kahan Hai (FD Flow)</div>
+                  <i class="ti ti-chevron-right" style="color:var(--ink-4);"></i>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;" onclick="go(13)">
+                  <div style="width:36px;height:36px;border-radius:10px;background:var(--green-l);display:flex;align-items:center;justify-content:center;"><i class="ti ti-file-invoice" style="font-size:18px;color:var(--green-d);"></i></div>
+                  <div style="flex:1;font-size:13px;font-weight:700;">ITR Free File Karein</div>
+                  <i class="ti ti-chevron-right" style="color:var(--ink-4);"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <button class="bn-item" onclick="go(5)"><i class="ti ti-home"></i><span class="bn-label">Ghar</span></button>
+          <button class="bn-item" onclick="go(11)"><i class="ti ti-stars"></i><span class="bn-label">Sapna</span></button>
+          <button class="bn-item" onclick="go(9)"><i class="ti ti-trophy"></i><span class="bn-label">Score</span></button>
+          <button class="bn-item on"><i class="ti ti-user"></i><span class="bn-label">Profile</span></button>
+        </div>
+      </div>
+
+      <!-- ══ S13: LOAN / ITR ══ -->
+      <div class="screen" id="s13">
+        <div style="background:linear-gradient(175deg,#0A1A35,#1A3A6A);padding:44px 22px 24px;">
+          <button class="back-btn" onclick="go(12)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:20px;font-weight:900;color:#fff;">Naye Loan Unlock 🎊</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">CIBIL 742 + ITR = Saste rates</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div style="background:var(--purple-l);border-radius:var(--r3);padding:18px;text-align:center;margin-bottom:14px;border:1px solid rgba(91,45,158,0.15);">
+            <i class="ti ti-confetti" style="font-size:40px;color:var(--purple);"></i>
+            <div style="font-size:18px;font-weight:900;color:var(--purple);margin:8px 0 4px;">Mubarak ho, behen!</div>
+            <div style="font-size:12px;font-weight:600;color:var(--purple);line-height:1.6;">CIBIL 742 + 2 saal ka ITR = banks ab aapko sasta loan denge.</div>
+          </div>
+          <div class="card" style="margin-bottom:14px;">
+            <div style="padding:16px 18px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                <div style="width:40px;height:40px;border-radius:12px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;"><i class="ti ti-motorbike" style="font-size:22px;color:var(--blue);"></i></div>
+                <div><div style="font-size:14px;font-weight:800;">Scooty Loan</div><div style="font-size:11px;color:var(--ink-3);">Federal Bank</div></div>
+              </div>
+              <div style="background:var(--blue-l);border-radius:var(--r2);padding:12px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;font-weight:600;color:var(--blue);">Loan amount</span><span style="font-size:13px;font-weight:800;color:var(--ink);">₹70,000</span></div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;font-weight:600;color:var(--blue);">Byaaj (CIBIL ki wajah se)</span><span style="font-size:16px;font-weight:900;color:var(--green-d);">10.5%/saal</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;font-weight:600;color:var(--blue);">EMI · 24 mahine</span><span style="font-size:13px;font-weight:800;color:var(--ink);">₹3,250/mah</span></div>
+              </div>
+              <div style="margin-top:12px;background:var(--red-l);border-radius:var(--r2);padding:10px 12px;">
+                <div style="font-size:10px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;">Pehle aap dete</div>
+                <div style="font-size:12px;color:var(--red);text-decoration:line-through;">16% — ₹4,250/mah</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--green-l);border-radius:var(--r3);padding:18px;text-align:center;margin-bottom:14px;">
+            <div style="font-size:11px;font-weight:800;color:var(--green-d);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Aap bachayengi</div>
+            <div style="font-size:40px;font-weight:900;color:var(--green-d);">₹24,000</div>
+            <div style="font-size:12px;font-weight:600;color:var(--green-d);margin-top:4px;">Yeh aapki 3 mahine ki kamai hai — bachat ki taakat se.</div>
+          </div>
+          <button class="btn-primary" onclick="go(7)">Scooty Gullak Dekho →</button>
+        </div>
+      </div>
+
+      <!-- ══ S14: MERA SAPNA ══ -->
+      <div class="screen" id="s14">
+        <div style="background:linear-gradient(175deg,#1A160E,#2d2b6b,#3d3585);padding:44px 22px 20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.15),transparent 70%);"></div>
+          <button class="back-btn" onclick="go(11)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Apna Sapna Jaano</div>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;">Meena ki Scooty 🛵</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">₹30,000 target · March 2028</div>
+        </div>
+        <div style="display:flex;background:#fff;border-bottom:1px solid var(--cream-d);">
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;" onclick="go(11)">Raah</div>
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--amber-d);border-bottom:2.5px solid var(--amber);cursor:pointer;">Mera Sapna</div>
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;" onclick="go(15)">Future Meena</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div style="background:linear-gradient(160deg,#1A160E,#2d2b6b);border-radius:var(--r3);overflow:hidden;margin-bottom:14px;">
+            <div style="height:180px;display:flex;align-items:center;justify-content:center;font-size:96px;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.5));">🛵</div>
+            <div style="padding:16px 18px;">
+              <div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:6px;">Aapki Apni Scooty</div>
+              <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.55);line-height:1.65;margin-bottom:12px;">Activa 6G. Apni kamai se. Kisi pe depend nahi. Jab chahein niklein, jahan chahein jayein. Yahi azaadi hai.</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">Activa 6G</span>
+                <span class="pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">Apni azaadi</span>
+                <span class="pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">March 2028</span>
+                <span class="pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">Bina udhaar</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:#1A160E;border-radius:var(--r2);padding:14px;margin-bottom:14px;display:flex;gap:10px;">
+            <span style="font-size:18px;">🌙</span>
+            <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);line-height:1.65;font-style:italic;">"Scooty sirf sawari nahi hai. Yeh ek bookings zyada lene ka raasta hai. Ek azaad aurat ki pehchaan hai."</div>
+          </div>
+          <div class="card" style="margin-bottom:14px;">
+            <div style="padding:14px 16px;">
+              <div class="sec-lbl">Aapke apne shabd</div>
+              <div style="font-size:13px;font-style:italic;color:var(--ink);line-height:1.75;">"Main apni scooty chahti hoon. Kisi pe depend nahi karna. Apne time pe booking pe pahunchna. Apni freedom chahiye."</div>
+              <div style="font-size:11px;font-weight:600;color:var(--ink-3);margin-top:8px;">Setup ke din likha — March 2026</div>
+            </div>
+          </div>
+          <div style="background:var(--amber-l);border-radius:var(--r2);padding:14px;margin-bottom:14px;border:1px solid rgba(193,123,42,0.15);">
+            <div class="sec-lbl" style="color:var(--amber-d);">Scooty se kamai badhegi</div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(193,123,42,0.1);"><span style="font-size:12px;font-weight:600;color:var(--amber-d);">Extra bookings/month</span><span style="font-size:13px;font-weight:800;color:var(--ink);">+6</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:12px;font-weight:600;color:var(--amber-d);">Extra kamai/month</span><span style="font-size:16px;font-weight:900;color:var(--green-d);">+₹3,600</span></div>
+            <div style="font-size:11px;font-weight:600;color:var(--ink-3);margin-top:4px;line-height:1.5;">Yeh scooty ek investment hai — paisa wapas karegi, aur zyada bhi.</div>
+          </div>
+          <button class="btn-primary" onclick="go(15)">Future Meena dekho →</button>
+        </div>
+      </div>
+
+      <!-- ══ S15: FUTURE MEENA ══ -->
+      <div class="screen" id="s15">
+        <div style="background:linear-gradient(175deg,#1A160E,#2d2b6b,#3d3585);padding:44px 22px 20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(193,123,42,0.15),transparent 70%);"></div>
+          <button class="back-btn" onclick="go(14)"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Apna Sapna Jaano</div>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;">Meena ki Scooty 🛵</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);">₹30,000 target · March 2028</div>
+        </div>
+        <div style="display:flex;background:#fff;border-bottom:1px solid var(--cream-d);">
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;" onclick="go(11)">Raah</div>
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;" onclick="go(14)">Mera Sapna</div>
+          <div style="flex:1;padding:12px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--amber-d);border-bottom:2.5px solid var(--amber);cursor:pointer;">Future Meena</div>
+        </div>
+        <div class="body-scroll" style="padding:16px 16px 24px;">
+          <div style="background:var(--purple-l);border-radius:var(--r2);padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;">
+            <span style="font-size:18px;">🔮</span>
+            <div style="font-size:12px;font-weight:600;color:var(--purple);line-height:1.65;">March 2028 ki Meena ki zindagi kuch aisi dikhegi — jab scooty uski hogi.</div>
+          </div>
+          <div style="background:linear-gradient(160deg,#1A160E,#2d2b6b);border-radius:var(--r3);overflow:hidden;margin-bottom:14px;">
+            <div style="padding:16px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,0.08);">
+              <span style="font-size:40px;">🛵</span>
+              <div><div style="font-size:14px;font-weight:900;color:#fff;">Meena — March 2028</div><div style="font-size:11px;color:rgba(255,255,255,0.45);">Scooty Teri Hai — complete</div></div>
+            </div>
+            <div style="padding:8px 18px 16px;">
+              <div class="future-stat"><span class="fl">Scooty registered</span><span class="fv">Chabi haath mein ✓</span></div>
+              <div class="future-stat"><span class="fl">Total saved</span><span class="fv">₹30,000 — apni mehnat se</span></div>
+              <div class="future-stat"><span class="fl">Gullak Score</span><span class="fv">78 / 1000</span></div>
+              <div class="future-stat"><span class="fl">Credit line unlock</span><span class="fv">₹10,000</span></div>
+              <div class="future-stat"><span class="fl">Extra bookings/month</span><span class="fv green">+6 ↑</span></div>
+              <div class="future-stat"><span class="fl">Extra kamai/month</span><span class="fv green">+₹3,600 ↑</span></div>
+              <div class="future-stat"><span class="fl">FDs in Federal Bank</span><span class="fv white">10 × ₹1,000</span></div>
+            </div>
+          </div>
+          <div style="background:#1A160E;border-radius:var(--r2);padding:14px;margin-bottom:16px;display:flex;gap:10px;">
+            <span style="font-size:18px;">💜</span>
+            <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);line-height:1.7;font-style:italic;">"March 2028 ki Meena ne kisi se haath nahi manga. Khud kamai, khud save kiya, khud scooty kharidi. Yahi azaadi hai."</div>
+          </div>
+          <button class="btn-primary" onclick="go(5)">Gullak Bharo — Sapna Karo 🪙</button>
+        </div>
+      </div>
+
+      <!-- ══ S16: e-DIDI VOICE CHAT (NEW) ══ -->
+      <div class="screen" id="s16">
+        <div style="background:linear-gradient(135deg,#5B2D9E,#8E5BC4 50%,#A479D4);padding:32px 22px 20px;position:relative;overflow:hidden;text-align:center;">
+          <button class="back-btn" onclick="goBack()" style="position:absolute;top:14px;left:14px;background:rgba(255,255,255,0.15);color:#fff;"><i class="ti ti-arrow-left" style="font-size:13px;"></i> Wapas</button>
+          <div style="position:relative;width:90px;height:90px;margin:14px auto 10px;">
+            <div style="position:absolute;inset:-14px;border:2px solid rgba(255,255,255,0.35);border-radius:50%;animation:didiPulse 2s ease-in-out infinite;"></div>
+            <div style="position:absolute;inset:-26px;border:2px solid rgba(255,255,255,0.18);border-radius:50%;animation:didiPulse 2s ease-in-out infinite 0.3s;"></div>
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#FDF3E3,#E8A84A);border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 6px 24px rgba(91,45,158,0.4);">👩🏽</div>
+          </div>
+          <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px;">e-Didi</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.85);font-style:italic;margin-top:4px;" class="hi">"बोलो बहन, क्या पूछना है?"</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#5DCAA5;"></div>
+            <span style="font-size:11px;color:rgba(255,255,255,0.9);font-weight:600;">Online · Hindi · 24×7</span>
+          </div>
+        </div>
+
+        <div class="body-scroll" style="padding:16px 14px 100px;background:#FAF6EE;">
+
+          <!-- Didi welcome message -->
+          <div style="background:#fff;border:1px solid #EEE8FB;border-radius:14px 14px 14px 4px;padding:11px 13px;margin-bottom:10px;max-width:85%;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+              <div style="display:inline-flex;align-items:center;gap:2px;">
+                <div style="width:3px;height:8px;background:#5B2D9E;border-radius:1px;"></div>
+                <div style="width:3px;height:12px;background:#5B2D9E;border-radius:1px;"></div>
+                <div style="width:3px;height:9px;background:#5B2D9E;border-radius:1px;"></div>
+                <div style="width:3px;height:13px;background:#5B2D9E;border-radius:1px;"></div>
+                <div style="width:3px;height:7px;background:#5B2D9E;border-radius:1px;"></div>
+              </div>
+              <span style="font-size:9px;color:#5B2D9E;font-weight:700;">0:08 · Voice</span>
+            </div>
+            <div style="font-size:12px;color:#1A160E;line-height:1.5;">Namaste behen! Main e-Didi. Aapka koi bhi sawaal — paisa, FD, loan, ITR — mujhe pucho. Hindi mein bolo ya likho.</div>
+          </div>
+
+          <!-- Quick suggestion chips -->
+          <div style="font-size:10px;color:#7A6E5A;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;margin:14px 0 8px;">Yeh poochh sakti hain</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            <div onclick="askDidi('fd')" style="background:#fff;border:1px solid #EEE8FB;border-radius:18px;padding:7px 12px;font-size:11px;font-weight:600;color:#5B2D9E;cursor:pointer;">FD kya hota hai? 🪙</div>
+            <div onclick="askDidi('paisa')" style="background:#fff;border:1px solid #EEE8FB;border-radius:18px;padding:7px 12px;font-size:11px;font-weight:600;color:#5B2D9E;cursor:pointer;">Mera paisa kaha hai? 🏦</div>
+            <div onclick="askDidi('loan')" style="background:#fff;border:1px solid #EEE8FB;border-radius:18px;padding:7px 12px;font-size:11px;font-weight:600;color:#5B2D9E;cursor:pointer;">Loan kab milega? 💳</div>
+            <div onclick="askDidi('itr')" style="background:#fff;border:1px solid #EEE8FB;border-radius:18px;padding:7px 12px;font-size:11px;font-weight:600;color:#5B2D9E;cursor:pointer;">ITR free kaise? 🎁</div>
+            <div onclick="askDidi('safe')" style="background:#fff;border:1px solid #EEE8FB;border-radius:18px;padding:7px 12px;font-size:11px;font-weight:600;color:#5B2D9E;cursor:pointer;">Paisa safe hai? 🛡</div>
+          </div>
+
+          <!-- Sample conversation -->
+          <div id="didiChat">
+            <div style="background:#5B2D9E;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 12px;margin-bottom:8px;margin-left:auto;max-width:70%;display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <span style="font-size:11px;">FD kya hota hai?</span>
+              <i class="ti ti-microphone" style="font-size:14px;"></i>
+            </div>
+
+            <div style="background:#fff;border:1px solid #EEE8FB;border-radius:14px 14px 14px 4px;padding:11px 13px;margin-bottom:8px;max-width:85%;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+                <div style="display:inline-flex;align-items:center;gap:2px;">
+                  <div style="width:3px;height:9px;background:#5B2D9E;border-radius:1px;"></div>
+                  <div style="width:3px;height:13px;background:#5B2D9E;border-radius:1px;"></div>
+                  <div style="width:3px;height:7px;background:#5B2D9E;border-radius:1px;"></div>
+                  <div style="width:3px;height:11px;background:#5B2D9E;border-radius:1px;"></div>
+                  <div style="width:3px;height:8px;background:#5B2D9E;border-radius:1px;"></div>
+                  <div style="width:3px;height:14px;background:#5B2D9E;border-radius:1px;"></div>
+                </div>
+                <span style="font-size:9px;color:#5B2D9E;font-weight:700;">0:14 · Voice</span>
+              </div>
+              <div style="font-size:12px;color:#1A160E;line-height:1.5;"><strong>FD ka matlab Fixed Deposit hai.</strong> Aap apna paisa bank mein 6 mahine ke liye rakhti hain — bank aapko thoda byaaj (interest) deta hai. Aur sarkari guarantee bhi hai — agar bank doob jaaye toh bhi ₹5 lakh tak safe hai.</div>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <div style="background:#EEE8FB;color:#5B2D9E;border-radius:12px;padding:4px 9px;font-size:10px;font-weight:700;">👍 Samajh aaya</div>
+                <div style="background:#EEE8FB;color:#5B2D9E;border-radius:12px;padding:4px 9px;font-size:10px;font-weight:700;">🤔 Aur batao</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Big mic button -->
+        <div style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:10;">
+          <div style="width:64px;height:64px;background:linear-gradient(135deg,#5B2D9E,#8E5BC4);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(91,45,158,0.55);border:3px solid #fff;cursor:pointer;animation:didiPulse 2s ease-in-out infinite;">
+            <i class="ti ti-microphone" style="font-size:30px;color:#fff;"></i>
+          </div>
+          <div style="font-size:9px;text-align:center;margin-top:4px;color:#5B2D9E;font-weight:700;">Tap to speak</div>
+        </div>
+      </div>
+
+    </div><!-- phone-inner -->
+
+    <!-- ══ Global e-Didi floating button (overlays all screens except splash + chat) ══ -->
+    <div id="didiFab" onclick="openDidi()" style="display:none;position:absolute;bottom:24px;right:24px;width:54px;height:54px;background:linear-gradient(135deg,#5B2D9E,#8E5BC4);border-radius:50%;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(91,45,158,0.5);border:3px solid #fff;cursor:pointer;z-index:100;animation:didiPulse 2.5s ease-in-out infinite;">
+      <i class="ti ti-microphone" style="font-size:24px;color:#fff;"></i>
+      <div style="position:absolute;top:-4px;right:-4px;background:#1A7A4A;color:#fff;font-size:8px;font-weight:800;padding:2px 5px;border-radius:8px;border:1.5px solid #fff;">e-Didi</div>
+    </div>
+  </div><!-- phone -->
+
+</div><!-- device-wrap -->
+</div><!-- stage -->
+
+<script>
+const SCREENS=[
+  {id:'s0',label:'1. Splash'},
+  {id:'s1',label:'2. Aadhaar'},
+  {id:'s2',label:'3. OTP'},
+  {id:'s3',label:'4. Sapna Quiz'},
+  {id:'s4',label:'5. Gullak Banao'},
+  {id:'s5',label:'6. Home'},
+  {id:'s6',label:'7. Naya Ghar'},
+  {id:'s7',label:'8. Scooty Gullak'},
+  {id:'s8',label:'9. Suraksha'},
+  {id:'s9',label:'10. ★ Score'},
+  {id:'s10',label:'11. FD Flow'},
+  {id:'s11',label:'12. ★ Sapna Raah'},
+  {id:'s12',label:'13. Profile'},
+  {id:'s13',label:'14. Loan Unlock'},
+  {id:'s14',label:'15. Mera Sapna'},
+  {id:'s15',label:'16. Future Meena'},
+  {id:'s16',label:'17. ★ e-Didi'},
+];
+
+let cur=0;
+let prevScreen=0;
+
+function openDidi(){
+  prevScreen=cur;
+  go(16);
+}
+
+function goBack(){
+  go(prevScreen);
+}
+
+function askDidi(q){
+  const chat=document.getElementById('didiChat');
+  if(!chat) return;
+  const responses={
+    fd:'FD = Fixed Deposit. Aapka paisa bank mein 6 mahine rakhte hain — woh thoda byaaj deta hai. RBI ki sarkari guarantee bhi hai.',
+    paisa:'Aapka paisa Federal Bank mein hai — aapke apne account mein. Gullak sirf manage karta hai. Hum kabhi paisa pakad ke nahi rakhte.',
+    loan:'Achi savings ke baad 9 mahine mein aapka CIBIL ban jata hai. Phir bank aapko sasta loan deta hai — 16% nahi, sirf 10.5%.',
+    itr:'ITR ka matlab hai aapki sarkari pehchaan. Hum 2 saal tak FREE bharte hain. Loan, visa, bachhe ki school admission — sab mein chahiye.',
+    safe:'Bilkul safe. RBI dwara ₹5 lakh tak surakshit. Paisa aapke apne bank account mein hai. Gullak band bhi ho jaye, paisa aapka hi rahega.'
+  };
+  const questions={
+    fd:'FD kya hota hai?',
+    paisa:'Mera paisa kaha hai?',
+    loan:'Loan kab milega?',
+    itr:'ITR free kaise?',
+    safe:'Paisa safe hai?'
+  };
+  const u=document.createElement('div');
+  u.style.cssText='background:#5B2D9E;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 12px;margin-bottom:8px;margin-left:auto;max-width:70%;display:flex;align-items:center;gap:6px;justify-content:flex-end;';
+  u.innerHTML='<span style="font-size:11px;">'+questions[q]+'</span><i class="ti ti-microphone" style="font-size:14px;"></i>';
+  const r=document.createElement('div');
+  r.style.cssText='background:#fff;border:1px solid #EEE8FB;border-radius:14px 14px 14px 4px;padding:11px 13px;margin-bottom:8px;max-width:85%;';
+  r.innerHTML='<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;"><div style="display:inline-flex;align-items:center;gap:2px;"><div style="width:3px;height:8px;background:#5B2D9E;border-radius:1px;"></div><div style="width:3px;height:12px;background:#5B2D9E;border-radius:1px;"></div><div style="width:3px;height:9px;background:#5B2D9E;border-radius:1px;"></div><div style="width:3px;height:13px;background:#5B2D9E;border-radius:1px;"></div></div><span style="font-size:9px;color:#5B2D9E;font-weight:700;">Voice reply</span></div><div style="font-size:12px;color:#1A160E;line-height:1.5;">'+responses[q]+'</div>';
+  chat.appendChild(u);
+  chat.appendChild(r);
+  r.scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+function buildNav(){
+  const d=document.getElementById('navDots');
+  d.innerHTML='';
+  SCREENS.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='nav-dot'+(i===cur?' on':'');
+    b.textContent=i+1;
+    b.title=s.label;
+    b.onclick=()=>go(i);
+    d.appendChild(b);
+  });
+  document.getElementById('navLabel').textContent=SCREENS[cur].label;
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===SCREENS.length-1;
+}
+
+function go(i){
+  if(i<0||i>=SCREENS.length)return;
+  document.getElementById(SCREENS[cur].id).classList.remove('active');
+  cur=i;
+  document.getElementById(SCREENS[cur].id).classList.add('active');
+  buildNav();
+  // Hide e-Didi FAB on splash (s0) and the chat screen itself (s16)
+  const fab=document.getElementById('didiFab');
+  if(fab){
+    if(SCREENS[cur].id==='s0'||SCREENS[cur].id==='s16'){
+      fab.style.display='none';
+    } else {
+      fab.style.display='flex';
+    }
+  }
+}
+
+function prev(){go(cur-1);}
+function next(){go(cur+1);}
+
+function selQ(el,grp){
+  el.closest('.body-scroll,div').querySelectorAll('.q-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+buildNav();
+</script>
+</body>
+</html>
